@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+# Plaintext RFP layer: never commit. Only public/gated.enc.json is published.
+src/gated/gated.json
+*.local
+scripts/build_gated.py
