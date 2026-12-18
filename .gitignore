@@ -5,3 +5,4 @@ dist
 src/gated/gated.json
 *.local
 scripts/build_gated.py
+vault/
