@@ -21,10 +21,10 @@ function loop() {
   parts = parts.filter((p) => p.life > 0)
   for (const p of parts) {
     p.life -= 1; p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.rot += p.vr
-    const a = Math.min(1, p.life / 25) * (p.kind === 'steam' ? 0.35 : 1)
+    const a = Math.min(1, p.life / 25) * (p.kind === 'steam' ? 0.13 : 1)
     ctx.globalAlpha = a; ctx.fillStyle = p.c
     if (p.kind === 'chip') { ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.beginPath(); ctx.moveTo(-p.r, -p.r * .4); ctx.lineTo(p.r * .6, -p.r * .7); ctx.lineTo(p.r, p.r * .5); ctx.lineTo(-p.r * .3, p.r * .8); ctx.closePath(); ctx.fill(); ctx.restore() }
-    else if (p.kind === 'steam') { const r = p.r * (1 + (p.max - p.life) / 25); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill() }
+    else if (p.kind === 'steam') { const r = p.r * (1 + (p.max - p.life) / 60); ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill() }
     else if (p.kind === 'spark') { ctx.fillRect(p.x, p.y, 2, 2) }
     else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .5, 0, Math.PI * 2); ctx.fill() }
   }
@@ -49,7 +49,7 @@ export function burst(x: number | Element | null, y?: number, n = 36, spread = 1
 }
 export function steam(x: number, y: number, n = 3) {
   if (REDUCED) return
-  for (let i = 0; i < n; i++) parts.push({ x: x + (Math.random() - .5) * 30, y, vx: (Math.random() - .5) * .6, vy: -0.6 - Math.random() * .9, g: -0.005, r: 6 + Math.random() * 8, life: 40 + Math.random() * 30, max: 70, c: '#E8ECEF', kind: 'steam', rot: 0, vr: 0 })
+  for (let i = 0; i < n; i++) parts.push({ x: x + (Math.random() - .5) * 30, y, vx: (Math.random() - .5) * .6, vy: -0.6 - Math.random() * .9, g: -0.005, r: 4 + Math.random() * 6, life: 22 + Math.random() * 16, max: 38, c: '#E8ECEF', kind: 'steam', rot: 0, vr: 0 })
   kick()
 }
 export function sparks(x: number, y: number, n = 14) {
